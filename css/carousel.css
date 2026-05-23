@@ -1,0 +1,309 @@
+/* ═══════════════════════════════════════════
+   CAROUSEL — Hexagonal Program Selector
+   ═══════════════════════════════════════════ */
+
+.programs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ─── Cinematic Background ─── */
+.programs__bg {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-bg);
+}
+
+.programs__bg-image {
+  position: absolute;
+  inset: -20px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(25px) brightness(0.35);
+  transform: scale(1.1);
+  transition: background-image 0.8s var(--ease-out-quart);
+}
+
+.programs__bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(10, 10, 10, 0.5) 0%,
+    rgba(10, 10, 10, 0.85) 100%
+  );
+}
+
+/* ─── Container Layout ─── */
+.programs__container {
+  position: relative;
+  z-index: var(--z-content);
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+  width: 100%;
+  max-width: 1300px;
+  padding: 2rem clamp(1.5rem, 4vw, 4rem);
+  margin: 0 auto;
+}
+
+/* ─── Info Panel ─── */
+.programs__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.programs__label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.programs__label-line {
+  width: 50px;
+  height: 2px;
+  background: var(--gold-primary);
+  flex-shrink: 0;
+}
+
+.programs__label-text {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+}
+
+.programs__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3.8rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 1.25rem;
+  min-height: 2.4em;
+  transition: opacity 0.3s ease;
+}
+
+.programs__description {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--gray-300);
+  margin-bottom: 2rem;
+  max-width: 480px;
+  min-height: 4.5em;
+  transition: opacity 0.3s ease;
+}
+
+/* ─── CTA Button ─── */
+.programs__cta {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  border: 1.5px solid var(--gold-primary);
+  padding: 0.9rem 2.5rem;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.programs__cta:hover {
+  background: var(--gold-primary);
+  color: var(--black);
+  box-shadow: var(--shadow-gold);
+}
+
+/* ─── Carousel Panel ─── */
+.programs__carousel {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* ─── Hexagons Row ─── */
+.programs__hexagons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 1.5vw, 1.2rem);
+}
+
+/* ─── Individual Hexagon ─── */
+.hex-card {
+  position: relative;
+  cursor: pointer;
+  transition:
+    transform var(--transition-med),
+    filter var(--transition-med),
+    opacity var(--transition-med);
+  flex-shrink: 0;
+}
+
+.hex-card__shape {
+  /* Flat-top hexagon using clip-path */
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  overflow: hidden;
+  width: 110px;
+  height: 120px;
+  transition:
+    width var(--transition-med),
+    height var(--transition-med);
+}
+
+.hex-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter var(--transition-med);
+}
+
+/* ─── Inactive state ─── */
+.hex-card:not(.active) {
+  transform: scale(0.8);
+  opacity: 0.55;
+}
+
+.hex-card:not(.active) .hex-card__img {
+  filter: grayscale(100%) brightness(0.7);
+}
+
+.hex-card:not(.active):hover {
+  opacity: 0.8;
+  transform: scale(0.88);
+}
+
+/* ─── Active state ─── */
+.hex-card.active {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.hex-card.active .hex-card__shape {
+  width: 150px;
+  height: 164px;
+  box-shadow: 0 0 30px rgba(201, 168, 76, 0.15);
+}
+
+.hex-card.active .hex-card__img {
+  filter: brightness(1.05) saturate(1.1);
+}
+
+/* Active golden border glow */
+.hex-card.active::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  background: var(--gold-shimmer);
+  z-index: -1;
+  opacity: 0.5;
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 0.6; }
+}
+
+/* ─── Navigation Buttons ─── */
+.programs__nav {
+  display: flex;
+  gap: 1rem;
+}
+
+.programs__nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.05);
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.programs__nav-btn:hover {
+  border-color: var(--gold-primary);
+  background: rgba(201, 168, 76, 0.12);
+  color: var(--gold-light);
+  transform: scale(1.08);
+}
+
+/* ─── RESPONSIVE: Mobile ─── */
+@media (max-width: 768px) {
+  .programs {
+    min-height: auto;
+    padding: 5rem 0 3rem;
+  }
+
+  .programs__container {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+    padding: 1rem 1.5rem;
+  }
+
+  .programs__label {
+    justify-content: center;
+  }
+
+  .programs__description {
+    max-width: 100%;
+  }
+
+  .programs__title {
+    font-size: clamp(1.6rem, 6vw, 2.5rem);
+  }
+
+  .programs__cta {
+    margin: 0 auto;
+  }
+
+  .hex-card__shape {
+    width: 75px;
+    height: 82px;
+  }
+
+  .hex-card.active .hex-card__shape {
+    width: 100px;
+    height: 110px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hex-card__shape {
+    width: 58px;
+    height: 64px;
+  }
+
+  .hex-card.active .hex-card__shape {
+    width: 82px;
+    height: 90px;
+  }
+
+  .programs__hexagons {
+    gap: 0.3rem;
+  }
+}

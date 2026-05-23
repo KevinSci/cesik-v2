@@ -1,0 +1,123 @@
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+
+.footer {
+  background: var(--dark-surface);
+  padding: clamp(3rem, 5vh, 5rem) clamp(1.5rem, 4vw, 4rem) 0;
+}
+
+.footer__container {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: clamp(2rem, 4vh, 3.5rem);
+}
+
+/* ─── Brand Column ─── */
+.footer__brand {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.8rem;
+}
+
+.footer__mission {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: var(--gray-400);
+  line-height: 1.7;
+  max-width: 320px;
+}
+
+/* ─── Column Headings ─── */
+.footer__heading {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gray-200);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+/* ─── Legal Links ─── */
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer__link {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--gray-400);
+  transition: color var(--transition-fast);
+}
+
+.footer__link:hover {
+  color: var(--gold-primary);
+}
+
+/* ─── Contact Items ─── */
+.footer__contact-item {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--gray-400);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.footer__contact-item svg {
+  color: var(--gold-primary);
+  flex-shrink: 0;
+}
+
+/* ─── Bottom Bar ─── */
+.footer__bottom {
+  text-align: center;
+  padding-bottom: 1.5rem;
+}
+
+.footer__divider {
+  width: 100%;
+  height: 1px;
+  background: var(--gold-primary);
+  opacity: 0.3;
+  margin-bottom: 1.2rem;
+}
+
+.footer__copyright {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 300;
+  color: var(--gray-500);
+  letter-spacing: 0.05em;
+}
+
+/* ─── RESPONSIVE: Mobile ─── */
+@media (max-width: 768px) {
+  .footer__container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .footer__mission {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .footer__contact-item {
+    justify-content: center;
+  }
+}

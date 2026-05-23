@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="CESIK — Centro de Estudios Superiores en Innovación y Conocimiento. Transformando el futuro a través de la excelencia educativa con inspiración Kintsugi.">
+  <title>CESIK — Transformando el Futuro</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Modular CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/carousel.css">
+  <link rel="stylesheet" href="css/video.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <a href="#hero" class="navbar__logo-link">
+      <img src="img/logo.svg" alt="CESIK Logo" class="navbar__logo" id="navbar-logo">
+    </a>
+    <ul class="navbar__menu" id="navbar-menu">
+      <li><a href="#hero" class="navbar__link">Inicio</a></li>
+      <li><a href="#programs" class="navbar__link">Cursos</a></li>
+      <li><a href="#about" class="navbar__link">Nosotros</a></li>
+    </ul>
+    <button class="navbar__hamburger" id="navbar-hamburger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       HERO SECTION
+  ═══════════════════════════════════════════ -->
+  <section class="hero full-section" id="hero">
+    <div class="hero__bg">
+      <img src="img/hero.png" alt="Hero background" class="hero__bg-img">
+      <div class="hero__overlay"></div>
+    </div>
+    <!-- Decorative Wave (desktop only) -->
+    <svg class="hero__wave" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,0 C360,100 1080,20 1440,80 L1440,0 L0,0 Z" fill="rgba(26,26,26,0.35)" />
+    </svg>
+
+    <div class="hero__content">
+      <h1 class="hero__title" id="hero-title">Titulo de prueba para Cesik</h1>
+      <p class="hero__subtitle" id="hero-subtitle">
+        Donde cada fractura se convierte en una línea dorada de sabiduría,
+        formamos líderes que abrazan la transformación como camino hacia la excelencia.
+      </p>
+    </div>
+
+    <!-- Mobile version: separate blocks -->
+    <div class="hero__mobile">
+
+      <div class="hero__mobile-image">
+        <div class="degradado">
+          <img src="img/hero.png" alt="Hero" class="hero__mobile-img">
+          <div class="hero__mobile-fade"></div>
+        </div>
+        <h1 class="hero__mobile-title">Titulo de prueba para Cesik</h1>
+      </div>
+
+      <div class="hero__mobile-text">
+        <p class="hero__mobile-subtitle">
+          Donde cada fractura se convierte en una línea dorada de sabiduría,
+          formamos líderes que abrazan la transformación como camino hacia la excelencia.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       HEXAGONAL CAROUSEL SECTION
+  ═══════════════════════════════════════════ -->
+  <section class="programs full-section" id="programs">
+    <!-- Cinematic Background -->
+    <div class="programs__bg" id="programs-bg">
+      <div class="programs__bg-image" id="programs-bg-image"></div>
+      <div class="programs__bg-overlay"></div>
+    </div>
+
+    <div class="programs__container">
+      <!-- Info Panel (Left) -->
+      <div class="programs__info" id="programs-info">
+        <div class="programs__label">
+          <span class="programs__label-line"></span>
+          <span class="programs__label-text">Nuestros Programas</span>
+        </div>
+        <h2 class="programs__title" id="programs-title"></h2>
+        <p class="programs__description" id="programs-description"></p>
+        <a href="#" class="programs__cta" id="programs-cta">Descubrir Más</a>
+      </div>
+
+      <!-- Carousel Panel (Right) -->
+      <div class="programs__carousel">
+        <div class="programs__hexagons" id="programs-hexagons">
+          <!-- Hexagons rendered via JS -->
+        </div>
+        <div class="programs__nav">
+          <button class="programs__nav-btn" id="carousel-prev" aria-label="Anterior">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <button class="programs__nav-btn" id="carousel-next" aria-label="Siguiente">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 6 15 12 9 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       VIDEO / INSTITUTIONAL SECTION
+  ═══════════════════════════════════════════ -->
+  <section class="about" id="about">
+    <div class="about__bg">
+      <img src="img/kintsugi-bg.png" alt="" class="about__bg-img">
+    </div>
+    <div class="about__container">
+      <h2 class="about__title" id="about-title">Conoce Nuestra Escuela</h2>
+      <div class="about__video-wrapper" id="about-video-wrapper">
+        <div class="about__video-glass">
+          <button class="about__play-btn" id="about-play-btn" aria-label="Reproducir video">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+          </button>
+          <video class="about__video" id="about-video" preload="none">
+            <source src="" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="footer" id="footer">
+    <div class="footer__container">
+      <div class="footer__col footer__col--brand">
+        <h3 class="footer__brand">CESIK</h3>
+        <p class="footer__mission">Formando líderes que transforman fracturas en fortalezas, con la filosofía Kintsugi
+          como pilar educativo.</p>
+      </div>
+      <div class="footer__col footer__col--legal">
+        <h4 class="footer__heading">Legal</h4>
+        <ul class="footer__links">
+          <li><a href="#" class="footer__link" id="footer-privacy">Política de Privacidad</a></li>
+          <li><a href="#" class="footer__link" id="footer-terms">Términos de Servicio</a></li>
+        </ul>
+      </div>
+      <div class="footer__col footer__col--contact">
+        <h4 class="footer__heading">Contacto</h4>
+        <p class="footer__contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          info@cesik.edu
+        </p>
+        <p class="footer__contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          +52 (55) 1234-5678
+        </p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__divider"></div>
+      <p class="footer__copyright">&copy; 2026 Cesik. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Modular JS -->
+  <script src="js/navbar.js"></script>
+  <script src="js/carousel.js"></script>
+  <script src="js/video.js"></script>
+  <script src="js/scroll.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+
+</html>

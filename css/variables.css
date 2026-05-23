@@ -1,0 +1,54 @@
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS — Kintsugi Premium Theme
+   ═══════════════════════════════════════════ */
+
+:root {
+  /* ─── Gold Kintsugi Palette ─── */
+  --gold-primary: #C9A84C;
+  --gold-light: #E2C76A;
+  --gold-dark: #A68A3E;
+  --gold-glow: rgba(201, 168, 76, 0.35);
+  --gold-shimmer: linear-gradient(135deg, #C9A84C, #E2C76A, #C9A84C);
+
+  /* ─── Neutral Palette ─── */
+  --black: #0A0A0A;
+  --dark-bg: #ECECEC;
+  --dark-surface: #1A1A1A;
+  --dark-card: #1E1E1E;
+  --charcoal: #2C2C2C;
+  --gray-700: #444444;
+  --gray-500: #777777;
+  --gray-400: #999999;
+  --gray-300: #B0B0B0;
+  --gray-200: #D0D0D0;
+  --gray-100: #ECECEC;
+  --off-white: #F5F2EC;
+  --white: #FFFFFF;
+
+  /* ─── Typography ─── */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* ─── Sizing ─── */
+  --navbar-height: 90px;
+  --navbar-height-shrunk: 60px;
+
+  /* ─── Transitions ─── */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 0.2s var(--ease-in-out);
+  --transition-med: 0.4s var(--ease-out-quart);
+  --transition-slow: 0.7s var(--ease-out-quart);
+
+  /* ─── Shadows ─── */
+  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.15);
+  --shadow-medium: 0 8px 40px rgba(0, 0, 0, 0.25);
+  --shadow-gold: 0 4px 30px rgba(201, 168, 76, 0.2);
+
+  /* ─── Z-Index Scale ─── */
+  --z-bg: 1;
+  --z-content: 10;
+  --z-overlay: 50;
+  --z-navbar: 100;
+  --z-modal: 200;
+}

@@ -1,0 +1,142 @@
+/* ═══════════════════════════════════════════
+   VIDEO / INSTITUTIONAL SECTION
+   ═══════════════════════════════════════════ */
+
+.about {
+  position: relative;
+  padding: clamp(4rem, 8vh, 8rem) 2rem;
+  overflow: hidden;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Kintsugi Background ─── */
+.about__bg {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-bg);
+}
+
+.about__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+}
+
+/* ─── Content ─── */
+.about__container {
+  position: relative;
+  z-index: var(--z-content);
+  text-align: center;
+  max-width: 950px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.about__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  color: var(--gold-primary);
+  margin-bottom: clamp(2rem, 4vh, 3.5rem);
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 12px rgba(201, 168, 76, 0.15);
+}
+
+/* ─── Glassmorphism Video Container ─── */
+.about__video-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  transition:
+    transform var(--transition-med),
+    box-shadow var(--transition-med);
+}
+
+.about__video-wrapper:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 50px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(201, 168, 76, 0.3);
+}
+
+.about__video-glass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.about__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--transition-med);
+}
+
+.about__video.playing {
+  opacity: 1;
+}
+
+/* ─── Play Button ─── */
+.about__play-btn {
+  position: relative;
+  z-index: 5;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(201, 168, 76, 0.15);
+  border: 2px solid var(--gold-primary);
+  color: var(--gold-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform var(--transition-fast),
+    background var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.about__play-btn:hover {
+  transform: scale(1.1);
+  background: rgba(201, 168, 76, 0.25);
+  box-shadow: 0 0 40px rgba(201, 168, 76, 0.25);
+}
+
+.about__play-btn svg {
+  margin-left: 4px; /* optical centering for play triangle */
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .about {
+    padding: 3rem 1rem;
+    min-height: auto;
+  }
+
+  .about__play-btn {
+    width: 60px;
+    height: 60px;
+  }
+
+  .about__play-btn svg {
+    width: 32px;
+    height: 32px;
+  }
+}
