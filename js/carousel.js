@@ -11,31 +11,36 @@
       id: 'psychology',
       title: 'Psicología Clínica',
       description: 'Profundiza en las técnicas terapéuticas más avanzadas y desarrolla competencias para la intervención clínica con un enfoque humanista e integrador, preparándote para transformar vidas desde la empatía y la ciencia.',
-      image: 'img/course_psychology.png'
+      image: 'img/course_psychology.png',
+      url: 'cursos/psicologia-clinica.html'
     },
     {
       id: 'coaching',
       title: 'Coaching Profesional',
       description: 'Domina las metodologías de acompañamiento personal y organizacional. Forma tu capacidad para guiar procesos de cambio, potenciar talentos y construir liderazgos auténticos en entornos de alta exigencia.',
-      image: 'img/course_coaching.png'
+      image: 'img/course_coaching.png',
+      url: 'cursos/coaching-profesional.html'
     },
     {
       id: 'mindfulness',
       title: 'Mindfulness y Bienestar',
       description: 'Integra prácticas contemplativas y ciencia del bienestar en tu ejercicio profesional. Aprende a facilitar estados de presencia plena que favorecen la salud mental, la resiliencia y el equilibrio emocional.',
-      image: 'img/course_mindfulness.png'
+      image: 'img/course_mindfulness.png',
+      url: 'cursos/mindfulness-bienestar.html'
     },
     {
       id: 'education',
       title: 'Desarrollo Humano',
       description: 'Explora las dimensiones del crecimiento integral a lo largo de la vida. Comprende los procesos cognitivos, emocionales y sociales que definen cada etapa del desarrollo para intervenir con precisión y sensibilidad.',
-      image: 'img/course_education.png'
+      image: 'img/course_education.png',
+      url: 'cursos/desarrollo-humano.html'
     },
     {
       id: 'art-therapy',
       title: 'Arte Terapia',
       description: 'Descubre el poder sanador de la expresión creativa. Utiliza el arte como herramienta terapéutica para desbloquear emociones, promover la autoexploración y facilitar procesos de recuperación y autoconocimiento.',
-      image: 'img/course_art_therapy.png'
+      image: 'img/course_art_therapy.png',
+      url: 'cursos/arte-terapia.html'
     }
   ];
 
@@ -44,6 +49,7 @@
   const bgImage       = document.getElementById('programs-bg-image');
   const titleEl       = document.getElementById('programs-title');
   const descEl        = document.getElementById('programs-description');
+  const ctaBtn        = document.getElementById('programs-cta');
   const prevBtn       = document.getElementById('carousel-prev');
   const nextBtn       = document.getElementById('carousel-next');
 
@@ -103,8 +109,9 @@
       descEl.style.opacity = '1';
     }, 300);
 
-    // Update background
+    // Update background and CTA link
     bgImage.style.backgroundImage = 'url(' + courses[activeIndex].image + ')';
+    if (ctaBtn) ctaBtn.href = courses[activeIndex].url;
 
     // Update hexagon states
     var cards = hexContainer.querySelectorAll('.hex-card');
@@ -155,6 +162,7 @@
     titleEl.textContent = courses[0].title;
     descEl.textContent = courses[0].description;
     bgImage.style.backgroundImage = 'url(' + courses[0].image + ')';
+    if (ctaBtn) ctaBtn.href = courses[0].url;
   }
 
   init();
